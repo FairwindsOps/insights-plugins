@@ -3,8 +3,8 @@ module github.com/fairwindsops/insights-plugins/plugins/image-trust
 go 1.27.4
 
 require (
-	github.com/bmatcuk/doublestar/v4 v4.10.4
-	github.com/fairwindsops/controller-utils v0.3.4
+	github.com/bmatcuk/doublestar/v4 v4.10.7
+	github.com/fairwindsops/controller-utils v0.4.1
 	github.com/google/go-containerregistry v0.22.1
 	github.com/samber/lo v1.53.0
 	github.com/sirupsen/logrus v1.10.2
