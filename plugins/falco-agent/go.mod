@@ -3,7 +3,7 @@ module github.com/fairwindsops/insights-plugins/plugins/falco-agent
 go 1.27.4
 
 require (
-	github.com/fairwindsops/controller-utils v0.3.4
+	github.com/fairwindsops/controller-utils v0.4.1
 	github.com/falcosecurity/falcosidekick v0.0.0-20260928151501-3e3f5536f798
 	github.com/gorilla/mux v1.8.1
 	github.com/sirupsen/logrus v1.10.2

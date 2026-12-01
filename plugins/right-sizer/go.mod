@@ -3,7 +3,7 @@ module github.com/fairwindsops/insights-plugins/plugins/right-sizer
 go 1.27.4
 
 require (
-	github.com/fairwindsops/controller-utils v0.3.4
+	github.com/fairwindsops/controller-utils v0.4.1
 	github.com/golang/glog v1.2.5
 	github.com/google/go-cmp v0.7.0
 	github.com/jessevdk/go-flags v1.6.1

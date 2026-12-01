@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.34
+* Bump library github.com/bmatcuk/doublestar/v4 to v4.10.7
+* Bump library github.com/fairwindsops/controller-utils to v0.4.1
+
 ## 0.1.33
 * Add `LOG_LEVEL` environment variable to set the log level (`debug`, `info`, `warn`, `error`; default `info`)
 

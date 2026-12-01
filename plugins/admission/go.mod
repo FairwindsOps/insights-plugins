@@ -3,7 +3,7 @@ module github.com/fairwindsops/insights-plugins/plugins/admission
 go 1.27.4
 
 require (
-	github.com/fairwindsops/controller-utils v0.3.4
+	github.com/fairwindsops/controller-utils v0.4.1
 	github.com/fairwindsops/insights-plugins/plugins/opa v0.0.0-20260311165234-dec7bf83ba9c
 	// IMPORTANT: Please also update the const  constant in pkg/pluto/pluto.go
 	// when updating the below Pluto version.

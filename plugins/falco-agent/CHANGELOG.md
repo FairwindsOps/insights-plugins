@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.58
+* Bump library github.com/fairwindsops/controller-utils to v0.4.1
+
 ## 0.4.57
 * Add `LOG_LEVEL` environment variable to set the log level (`debug`, `info`, `warn`, `error`; default `info`)
 

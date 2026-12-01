@@ -3,7 +3,7 @@ module github.com/fairwindsops/insights-plugins/plugins/workloads
 go 1.27.4
 
 require (
-	github.com/fairwindsops/controller-utils v0.3.4
+	github.com/fairwindsops/controller-utils v0.4.1
 	github.com/samber/lo v1.53.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/stretchr/testify v1.12.1
