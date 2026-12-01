@@ -488,16 +488,19 @@ func ScanImageFile(imagePath, imageID, tempDir, extraFlags string) (*trivymodels
 	return &report, nil
 }
 
-// trivyScanArgs builds the trivy image argv. -d is Trivy's debug flag and floods
-// logs (secret scanner, etc.); only pass it when this process is at debug.
+// trivyScanArgs builds the trivy image argv. Trivy's own verbosity follows this
+// process: trace/debug → --debug, warn and above → --quiet, info → no flag.
 func trivyScanArgs(reportFile, imagePath, extraFlags string) []string {
 	args := []string{"image", "--skip-db-update", "--skip-java-db-update"}
 	if extraFlags != "" {
 		args = append(args, extraFlags)
 	}
 	args = append(args, "-f", "json", "-o", reportFile, "--input", imagePath)
-	if logrus.IsLevelEnabled(logrus.DebugLevel) {
-		args = append([]string{"-d"}, args...)
+	switch logrus.GetLevel() {
+	case logrus.TraceLevel, logrus.DebugLevel:
+		args = append([]string{"--debug"}, args...)
+	case logrus.WarnLevel, logrus.ErrorLevel, logrus.FatalLevel, logrus.PanicLevel:
+		args = append([]string{"--quiet"}, args...)
 	}
 	return args
 }

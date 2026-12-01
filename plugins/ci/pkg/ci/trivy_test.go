@@ -13,20 +13,27 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestTrivyScanArgsOmitsDebugUnlessLogrusDebug(t *testing.T) {
+func TestTrivyScanArgsLogLevel(t *testing.T) {
 	prev := logrus.GetLevel()
 	t.Cleanup(func() { logrus.SetLevel(prev) })
 
+	base := []string{"image", "--skip-db-update", "--skip-java-db-update", "-f", "json", "-o", "out.json", "--input", "img.tar"}
+
 	logrus.SetLevel(logrus.InfoLevel)
-	args := trivyScanArgs("out.json", "img.tar", "")
-	assert.NotContains(t, args, "-d")
-	assert.Equal(t, []string{"image", "--skip-db-update", "--skip-java-db-update", "-f", "json", "-o", "out.json", "--input", "img.tar"}, args)
+	assert.Equal(t, base, trivyScanArgs("out.json", "img.tar", ""))
 
-	logrus.SetLevel(logrus.WarnLevel)
-	assert.NotContains(t, trivyScanArgs("out.json", "img.tar", "--timeout 5m"), "-d")
+	for _, lvl := range []logrus.Level{logrus.TraceLevel, logrus.DebugLevel} {
+		logrus.SetLevel(lvl)
+		assert.Equal(t, append([]string{"--debug"}, base...), trivyScanArgs("out.json", "img.tar", ""), lvl)
+	}
 
-	logrus.SetLevel(logrus.DebugLevel)
-	assert.Equal(t, "-d", trivyScanArgs("out.json", "img.tar", "")[0])
+	for _, lvl := range []logrus.Level{logrus.WarnLevel, logrus.ErrorLevel, logrus.FatalLevel, logrus.PanicLevel} {
+		logrus.SetLevel(lvl)
+		got := trivyScanArgs("out.json", "img.tar", "--timeout 5m")
+		assert.Equal(t, "--quiet", got[0], lvl)
+		assert.Contains(t, got, "--timeout 5m")
+		assert.NotContains(t, got, "--debug")
+	}
 }
 
 func TestWalkImages(t *testing.T) {
