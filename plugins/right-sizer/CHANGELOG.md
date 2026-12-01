@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.45
+* Bump library github.com/fairwindsops/controller-utils to v0.4.1
+
 ## 0.6.44
 * `LOG_LEVEL=debug` sets glog verbosity to 2 when `-v`/`VERBOSE` is not set
 

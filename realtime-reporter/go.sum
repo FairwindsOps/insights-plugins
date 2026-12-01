@@ -32,8 +32,7 @@ github.com/evanphx/json-patch v5.9.11+incompatible h1:ixHHqfcGvxhWkniF1tWxBHA0yb
 github.com/evanphx/json-patch v5.9.11+incompatible/go.mod h1:50XU6AFN0ol/bzJsmQLiYLvXMP4fmwYFNcr97nuDLSk=
 github.com/evanphx/json-patch/v5 v5.9.11 h1:/8HVnzMq13/3x9TPvjG08wUGqBTmZBsCWzjTM0wiaDU=
 github.com/evanphx/json-patch/v5 v5.9.11/go.mod h1:3j+LviiESTElxA4p3EMKAB9HXj3/XEtnUf6OZxqIQTM=
-github.com/fairwindsops/controller-utils v0.3.4 h1:t1qulL2GVDVUJTIE4icpBy3KnsxFTavnNAbFnd60blc=
-github.com/fairwindsops/controller-utils v0.3.4/go.mod h1:9/hOHX70/LG40RgtFAjtXFiMWEpItqm6Scf+obRFB2Y=
+github.com/fairwindsops/controller-utils v0.4.1 h1:Ynv23bGj6fTEXvyVgLagmk5KzWFMjrH1cxjl03Aitp4=
 github.com/fairwindsops/insights-plugins/plugins/admission v0.0.0-20260311165234-dec7bf83ba9c h1:qE3IiImD1Gvkm4gCl+h6THYUk1mQITGzXTUw1f0Vb+g=
 github.com/fairwindsops/insights-plugins/plugins/admission v0.0.0-20260311165234-dec7bf83ba9c/go.mod h1:uALrYP7xX7lMfur97VQUFoyUuwe+66CNUuC5Zz4R4hQ=
 github.com/fairwindsops/insights-plugins/plugins/opa v0.0.0-20260403203550-2d31f9d10c2d h1:AFRG0VO1ZQt5rSahvmMcNczRV8nJ2l3qf5EWCpA1BSQ=

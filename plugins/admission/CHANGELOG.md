@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.3.45
+* Bump library github.com/fairwindsops/controller-utils to v0.4.1
+
 ## 2.3.44
 * Add `LOG_LEVEL` environment variable to set the log level (`debug`, `info`, `warn`, `error`; default `info`). `LOGRUS_LEVEL` is still honored when `LOG_LEVEL` is unset
 

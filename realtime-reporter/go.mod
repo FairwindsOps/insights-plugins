@@ -26,7 +26,7 @@ require (
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
 	github.com/evanphx/json-patch/v5 v5.9.11 // indirect
-	github.com/fairwindsops/controller-utils v0.3.4 // indirect
+	github.com/fairwindsops/controller-utils v0.4.1 // indirect
 	github.com/fairwindsops/insights-plugins/plugins/opa v0.0.0-20260403203550-2d31f9d10c2d // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
