@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.35.0
+* Add `CVSSScore` to each vulnerability in the report
+
 ## 0.34.60
 * Bump library github.com/fairwindsops/controller-utils to v0.4.1
 
