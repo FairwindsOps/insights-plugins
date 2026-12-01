@@ -463,10 +463,7 @@ func (ci *CIScan) SkipTrivyManifests() bool {
 // ScanImageFile will scan a single file with Trivy and return the results.
 func ScanImageFile(imagePath, imageID, tempDir, extraFlags string) (*trivymodels.TrivyResults, error) {
 	reportFile := tempDir + "/trivy-report-" + imageID + ".json"
-	cmd := exec.Command("trivy", "-d", "image", "--skip-db-update", "--skip-java-db-update", "-f", "json", "-o", reportFile, "--input", imagePath)
-	if extraFlags != "" {
-		cmd = exec.Command("trivy", "-d", "image", "--skip-db-update", "--skip-java-db-update", extraFlags, "-f", "json", "-o", reportFile, "--input", imagePath)
-	}
+	cmd := exec.Command("trivy", trivyScanArgs(reportFile, imagePath, extraFlags)...)
 	_, err := util.RunCommand(cmd, "scanning "+imageID)
 	if err != nil {
 		logrus.Errorf("Error scanning %s at %s: %v", imageID, imagePath, err)
@@ -489,6 +486,20 @@ func ScanImageFile(imagePath, imageID, tempDir, extraFlags string) (*trivymodels
 	}
 
 	return &report, nil
+}
+
+// trivyScanArgs builds the trivy image argv. -d is Trivy's debug flag and floods
+// logs (secret scanner, etc.); only pass it when this process is at debug.
+func trivyScanArgs(reportFile, imagePath, extraFlags string) []string {
+	args := []string{"image", "--skip-db-update", "--skip-java-db-update"}
+	if extraFlags != "" {
+		args = append(args, extraFlags)
+	}
+	args = append(args, "-f", "json", "-o", reportFile, "--input", imagePath)
+	if logrus.IsLevelEnabled(logrus.DebugLevel) {
+		args = append([]string{"-d"}, args...)
+	}
+	return args
 }
 
 var imageFilenameRegex = regexp.MustCompile(`[^a-zA-Z0-9 ]+`)
