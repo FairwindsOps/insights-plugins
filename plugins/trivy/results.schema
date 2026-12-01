@@ -194,6 +194,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "CVSSScore": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 10
           }
         }
       }

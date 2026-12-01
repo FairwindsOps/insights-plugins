@@ -71,6 +71,15 @@ type Vulnerability struct {
 	Severity         string
 	VulnerabilityID  string
 	References       []string
+	SeveritySource   string
+	CVSS             map[string]CVSSEntry
+}
+
+// CVSSEntry is the CVSS scores one source reports for a vulnerability.
+type CVSSEntry struct {
+	V2Score  *float64
+	V3Score  *float64
+	V40Score *float64
 }
 
 // MinimizedReport is the results in a compressed format.
@@ -108,6 +117,7 @@ type VulnerabilityDetails struct {
 	Severity        string
 	VulnerabilityID string
 	References      []string
+	CVSSScore       *float64 `json:",omitempty"`
 }
 
 // VulnerabilityInstance is a single instance of a given vulnerability
