@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.2.52
+* Map the log level onto Trivy: `--debug` for trace/debug, `--quiet` for warn and above, and no flag at info
+
 ## 6.2.51
 * Bump indirect libraries dependencies
 

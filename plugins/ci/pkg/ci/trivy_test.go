@@ -9,8 +9,32 @@ import (
 	"github.com/fairwindsops/insights-plugins/plugins/ci/pkg/models"
 	trivymodels "github.com/fairwindsops/insights-plugins/plugins/trivy/pkg/models"
 
+	"github.com/sirupsen/logrus"
 	"github.com/stretchr/testify/assert"
 )
+
+func TestTrivyScanArgsLogLevel(t *testing.T) {
+	prev := logrus.GetLevel()
+	t.Cleanup(func() { logrus.SetLevel(prev) })
+
+	base := []string{"image", "--skip-db-update", "--skip-java-db-update", "-f", "json", "-o", "out.json", "--input", "img.tar"}
+
+	logrus.SetLevel(logrus.InfoLevel)
+	assert.Equal(t, base, trivyScanArgs("out.json", "img.tar", ""))
+
+	for _, lvl := range []logrus.Level{logrus.TraceLevel, logrus.DebugLevel} {
+		logrus.SetLevel(lvl)
+		assert.Equal(t, append([]string{"--debug"}, base...), trivyScanArgs("out.json", "img.tar", ""), lvl)
+	}
+
+	for _, lvl := range []logrus.Level{logrus.WarnLevel, logrus.ErrorLevel, logrus.FatalLevel, logrus.PanicLevel} {
+		logrus.SetLevel(lvl)
+		got := trivyScanArgs("out.json", "img.tar", "--timeout 5m")
+		assert.Equal(t, "--quiet", got[0], lvl)
+		assert.Contains(t, got, "--timeout 5m")
+		assert.NotContains(t, got, "--debug")
+	}
+}
 
 func TestWalkImages(t *testing.T) {
 	err := walkImages("testdata/images/nginx1232alpine.tar", func(filename, sha string, tags []string) {
