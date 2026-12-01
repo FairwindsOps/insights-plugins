@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.2.52
+* Fix trivy DEBUG logs
+
 ## 6.2.51
 * Bump indirect libraries dependencies
 
