@@ -27,8 +27,10 @@ usage: cloud-costs \
   [--awscurversion legacy|cur2] \
   [--cur2tagcolumn tags|resource_tags] \
   [--tagmapkey <exact map key for CUR 2.0 tag filter>]
-  [--rdss3tagkey <legacy tag column suffix for RDS and S3, e.g. cost_area>]
-  [--rdss3tagvalue <value of that tag; required with --rdss3tagkey>]
+  [--rdstagkey <legacy tag column suffix for RDS, e.g. cost_area>]
+  [--rdstagvalue <value of that tag; required with --rdstagkey>]
+  [--s3tagkey <legacy tag column suffix for S3>]
+  [--s3tagvalue <value of that tag; required with --s3tagkey>]
 
 This script runs cloud costs integration for Fairwinds Insights.
 EOF
@@ -50,8 +52,10 @@ days=''
 awscurversion=''
 cur2tagcolumn=''
 tagmapkey=''
-rdss3tagkey=''
-rdss3tagvalue=''
+rdstagkey=''
+rdstagvalue=''
+s3tagkey=''
+s3tagvalue=''
 while [ ! $# -eq 0 ]; do
     flag=${1##-}
     flag=${flag##-}
@@ -108,11 +112,17 @@ while [ ! $# -eq 0 ]; do
         tagmapkey)
             tagmapkey=${2}
             ;;
-        rdss3tagkey)
-            rdss3tagkey=${2}
+        rdstagkey)
+            rdstagkey=${2}
             ;;
-        rdss3tagvalue)
-            rdss3tagvalue=${2}
+        rdstagvalue)
+            rdstagvalue=${2}
+            ;;
+        s3tagkey)
+            s3tagkey=${2}
+            ;;
+        s3tagvalue)
+            s3tagvalue=${2}
             ;;
         *)
             usage
@@ -203,26 +213,43 @@ if  [[ "$provider" = "aws" ]]; then
     aws_select_cols="line_item_product_code, identity_time_interval, sum(line_item_unblended_cost) AS cost, line_item_usage_type, product_memory, product_instance_type, product_vcpu, product_clock_speed, sum(1) AS count, sum(line_item_usage_amount) AS line_item_usage_amount, line_item_operation, product_product_family, product_gpu, line_item_resource_id"
   fi
 
-  # RDS and S3 use a different cost-allocation tag (for example cost_area=production).
-  # Restrict that tag to those products so other services that share it stay out.
-  where_filter="$tag_filter"
-  if [[ "$rdss3tagkey" != "" || "$rdss3tagvalue" != "" ]]; then
-    if [[ "$rdss3tagkey" = "" || "$rdss3tagvalue" = "" ]]; then
-      echo "Both --rdss3tagkey and --rdss3tagvalue are required" >&2
-      exit 1
-    fi
+  # Predicate for one cost-allocation tag, using the same legacy prefix or CUR 2.0 map as the cluster tag.
+  aws_resource_tag_predicate() {
+    local key=$1
+    local value=$2
     if [[ "$awscurversion" = "cur2" ]]; then
       if [[ "$cur2tagcolumn" = "resource_tags" ]]; then
-        rdss3_tag_filter="try(element_at(resource_tags, '$rdss3tagkey')) = '$rdss3tagvalue'"
+        echo "try(element_at(resource_tags, '$key')) = '$value'"
       else
-        rdss3_tag_filter="try(coalesce(element_at(tags, concat('resourceTags/', '$rdss3tagkey')), element_at(tags, '$rdss3tagkey'))) = '$rdss3tagvalue'"
+        echo "try(coalesce(element_at(tags, concat('resourceTags/', '$key')), element_at(tags, '$key'))) = '$value'"
       fi
     elif [[ "$tagprefix" != "" ]]; then
-      rdss3_tag_filter="$tagprefix$rdss3tagkey='$rdss3tagvalue'"
+      echo "$tagprefix$key='$value'"
     else
-      rdss3_tag_filter="try(coalesce(element_at(tags, '$rdss3tagkey'), tags['$rdss3tagkey'])) = '$rdss3tagvalue'"
+      echo "try(coalesce(element_at(tags, '$key'), tags['$key'])) = '$value'"
     fi
-    where_filter="($tag_filter OR (line_item_product_code IN ('AmazonRDS', 'AmazonS3') AND $rdss3_tag_filter))"
+  }
+
+  # RDS and S3 each have their own tag. Each predicate is limited to that product
+  # so other services that share the tag stay out. Either pair may be omitted.
+  where_filter="$tag_filter"
+  product_tag_or=""
+  if [[ "$rdstagkey" != "" || "$rdstagvalue" != "" ]]; then
+    if [[ "$rdstagkey" = "" || "$rdstagvalue" = "" ]]; then
+      echo "Both --rdstagkey and --rdstagvalue are required" >&2
+      exit 1
+    fi
+    product_tag_or="$product_tag_or OR (line_item_product_code = 'AmazonRDS' AND $(aws_resource_tag_predicate "$rdstagkey" "$rdstagvalue"))"
+  fi
+  if [[ "$s3tagkey" != "" || "$s3tagvalue" != "" ]]; then
+    if [[ "$s3tagkey" = "" || "$s3tagvalue" = "" ]]; then
+      echo "Both --s3tagkey and --s3tagvalue are required" >&2
+      exit 1
+    fi
+    product_tag_or="$product_tag_or OR (line_item_product_code = 'AmazonS3' AND $(aws_resource_tag_predicate "$s3tagkey" "$s3tagvalue"))"
+  fi
+  if [[ "$product_tag_or" != "" ]]; then
+    where_filter="($tag_filter$product_tag_or)"
   fi
 
   queryResults=$(aws athena start-query-execution \
