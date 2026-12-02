@@ -40,8 +40,8 @@ mkdir -p "$OUTPUT_DIR"
   --tagprefix resource_tags_user_ \
   --tagkey kubernetes_cluster \
   --tagvalue production-eks \
-  --rdstagkey cost_area \
-  --rdstagvalue production \
+  --databasetagkey cost_area \
+  --databasetagvalue production \
   --s3tagkey cost_reason \
   --s3tagvalue infrastructure \
   --database athena_cur_database \
@@ -52,11 +52,11 @@ mkdir -p "$OUTPUT_DIR"
 
 query=$(cat "$FAKE_AWS_QUERY")
 grep -q "resource_tags_user_kubernetes_cluster='production-eks'" <<<"$query"
-grep -q "line_item_product_code = 'AmazonRDS' AND resource_tags_user_cost_area='production'" <<<"$query"
+grep -q "line_item_product_code IN ('AmazonRDS', 'AmazonDynamoDB', 'AmazonElastiCache', 'AmazonMemoryDB', 'AmazonDocDB', 'AmazonNeptune', 'AmazonMCS', 'AmazonKeyspaces', 'AmazonTimestream', 'AmazonDAX', 'AmazonQLDB') AND resource_tags_user_cost_area='production'" <<<"$query"
 grep -q "line_item_product_code = 'AmazonS3' AND resource_tags_user_cost_reason='infrastructure'" <<<"$query"
 
-if "$root/cloud-costs.sh" --provider aws --tagprefix resource_tags_user_ --tagkey kubernetes_cluster --tagvalue production-eks --rdstagkey cost_area --database athena_cur_database --table fairwinds_insights_cur_report --catalog AwsDataCatalog --workgroup primary --days 1 >/dev/null 2>&1; then
-  echo "expected failure when --rdstagvalue is missing" >&2
+if "$root/cloud-costs.sh" --provider aws --tagprefix resource_tags_user_ --tagkey kubernetes_cluster --tagvalue production-eks --databasetagkey cost_area --database athena_cur_database --table fairwinds_insights_cur_report --catalog AwsDataCatalog --workgroup primary --days 1 >/dev/null 2>&1; then
+  echo "expected failure when --databasetagvalue is missing" >&2
   exit 1
 fi
 

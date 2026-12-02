@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.2.0
-* AWS: optional `--rdstagkey`/`--rdstagvalue` and `--s3tagkey`/`--s3tagvalue` include AmazonRDS and AmazonS3 lines that carry their own cost-allocation tags, separate from the cluster tag.
+* AWS: optional `--databasetagkey`/`--databasetagvalue` and `--s3tagkey`/`--s3tagvalue` include database services (RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Keyspaces, MemoryDB, Timestream, DAX, QLDB) and S3 lines that carry their own cost-allocation tags, separate from the cluster tag.
 
 ## 1.1.12
 * Skip already-published GAR commit and architecture tags on release reruns, since those tags are immutable
