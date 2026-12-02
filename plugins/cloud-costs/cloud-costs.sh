@@ -27,8 +27,8 @@ usage: cloud-costs \
   [--awscurversion legacy|cur2] \
   [--cur2tagcolumn tags|resource_tags] \
   [--tagmapkey <exact map key for CUR 2.0 tag filter>]
-  [--rdstagkey <legacy tag column suffix for RDS, e.g. cost_area>]
-  [--rdstagvalue <value of that tag; required with --rdstagkey>]
+  [--databasetagkey <legacy tag column suffix for AWS database services, e.g. cost_area>]
+  [--databasetagvalue <value of that tag; required with --databasetagkey>]
   [--s3tagkey <legacy tag column suffix for S3>]
   [--s3tagvalue <value of that tag; required with --s3tagkey>]
 
@@ -52,8 +52,8 @@ days=''
 awscurversion=''
 cur2tagcolumn=''
 tagmapkey=''
-rdstagkey=''
-rdstagvalue=''
+databasetagkey=''
+databasetagvalue=''
 s3tagkey=''
 s3tagvalue=''
 while [ ! $# -eq 0 ]; do
@@ -112,11 +112,11 @@ while [ ! $# -eq 0 ]; do
         tagmapkey)
             tagmapkey=${2}
             ;;
-        rdstagkey)
-            rdstagkey=${2}
+        databasetagkey)
+            databasetagkey=${2}
             ;;
-        rdstagvalue)
-            rdstagvalue=${2}
+        databasetagvalue)
+            databasetagvalue=${2}
             ;;
         s3tagkey)
             s3tagkey=${2}
@@ -230,16 +230,19 @@ if  [[ "$provider" = "aws" ]]; then
     fi
   }
 
-  # RDS and S3 each have their own tag. Each predicate is limited to that product
-  # so other services that share the tag stay out. Either pair may be omitted.
+  # CUR product codes AWS groups as Database. Aurora is AmazonRDS. Redshift is Analytics and is omitted.
+  aws_database_products="'AmazonRDS', 'AmazonDynamoDB', 'AmazonElastiCache', 'AmazonMemoryDB', 'AmazonDocDB', 'AmazonNeptune', 'AmazonMCS', 'AmazonKeyspaces', 'AmazonTimestream', 'AmazonDAX', 'AmazonQLDB'"
+
+  # Database services and S3 each have their own tag. Each predicate is limited to those
+  # products so other services that share the tag stay out. Either pair may be omitted.
   where_filter="$tag_filter"
   product_tag_or=""
-  if [[ "$rdstagkey" != "" || "$rdstagvalue" != "" ]]; then
-    if [[ "$rdstagkey" = "" || "$rdstagvalue" = "" ]]; then
-      echo "Both --rdstagkey and --rdstagvalue are required" >&2
+  if [[ "$databasetagkey" != "" || "$databasetagvalue" != "" ]]; then
+    if [[ "$databasetagkey" = "" || "$databasetagvalue" = "" ]]; then
+      echo "Both --databasetagkey and --databasetagvalue are required" >&2
       exit 1
     fi
-    product_tag_or="$product_tag_or OR (line_item_product_code = 'AmazonRDS' AND $(aws_resource_tag_predicate "$rdstagkey" "$rdstagvalue"))"
+    product_tag_or="$product_tag_or OR (line_item_product_code IN ($aws_database_products) AND $(aws_resource_tag_predicate "$databasetagkey" "$databasetagvalue"))"
   fi
   if [[ "$s3tagkey" != "" || "$s3tagvalue" != "" ]]; then
     if [[ "$s3tagkey" = "" || "$s3tagvalue" = "" ]]; then
