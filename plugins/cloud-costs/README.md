@@ -43,6 +43,10 @@ cloud-costs.sh \
 | `--awscurversion` | `legacy` (default) or `cur2` for native [CUR 2.0](https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2.html) schema in Athena | No |
 | `--cur2tagcolumn` | CUR 2.0 only: tag map column to filter — `tags` (default) or `resource_tags` | No |
 | `--tagmapkey` | CUR 2.0 only: exact map key for the tag filter (overrides `--tagkey` / `resourceTags/` default). Example: `resourceTags/kubernetes-cluster` | No |
+| `--rdstagkey` | Legacy column suffix, or CUR 2.0 tag key, for AmazonRDS only. Same `--tagprefix` as the cluster tag. Example: `cost_area` | No |
+| `--rdstagvalue` | Value of `--rdstagkey`. Required when `--rdstagkey` is set | With `--rdstagkey` |
+| `--s3tagkey` | Legacy column suffix, or CUR 2.0 tag key, for AmazonS3 only. Same `--tagprefix` as the cluster tag | No |
+| `--s3tagvalue` | Value of `--s3tagkey`. Required when `--s3tagkey` is set | With `--s3tagkey` |
 
 Environment variable `CLOUD_COSTS_AWS_CUR_VERSION` sets the same value as `--awscurversion` when the flag is omitted (`legacy` or `cur2`).
 
@@ -75,6 +79,25 @@ cloud-costs.sh \
   --tagprefix "resource_tags_user_" \
   --tagkey "kubernetes-cluster" \
   --tagvalue "my-cluster" \
+  --database "cur_database" \
+  --table "cost_and_usage_report" \
+  --catalog "AwsDataCatalog" \
+  --workgroup "primary" \
+  --days 7
+```
+
+RDS and S3 each take their own cost-allocation tag. Either pair can be omitted. A tag is applied only to that product, so other services that share the key stay out:
+
+```bash
+cloud-costs.sh \
+  --provider aws \
+  --tagprefix "resource_tags_user_" \
+  --tagkey "kubernetes_cluster" \
+  --tagvalue "production-eks" \
+  --rdstagkey "cost_area" \
+  --rdstagvalue "production" \
+  --s3tagkey "cost_area" \
+  --s3tagvalue "production" \
   --database "cur_database" \
   --table "cost_and_usage_report" \
   --catalog "AwsDataCatalog" \
