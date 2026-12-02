@@ -27,6 +27,8 @@ usage: cloud-costs \
   [--awscurversion legacy|cur2] \
   [--cur2tagcolumn tags|resource_tags] \
   [--tagmapkey <exact map key for CUR 2.0 tag filter>]
+  [--rdss3tagkey <legacy tag column suffix for RDS and S3, e.g. cost_area>]
+  [--rdss3tagvalue <value of that tag; required with --rdss3tagkey>]
 
 This script runs cloud costs integration for Fairwinds Insights.
 EOF
@@ -48,6 +50,8 @@ days=''
 awscurversion=''
 cur2tagcolumn=''
 tagmapkey=''
+rdss3tagkey=''
+rdss3tagvalue=''
 while [ ! $# -eq 0 ]; do
     flag=${1##-}
     flag=${flag##-}
@@ -103,6 +107,12 @@ while [ ! $# -eq 0 ]; do
             ;;
         tagmapkey)
             tagmapkey=${2}
+            ;;
+        rdss3tagkey)
+            rdss3tagkey=${2}
+            ;;
+        rdss3tagvalue)
+            rdss3tagvalue=${2}
             ;;
         *)
             usage
@@ -193,9 +203,31 @@ if  [[ "$provider" = "aws" ]]; then
     aws_select_cols="line_item_product_code, identity_time_interval, sum(line_item_unblended_cost) AS cost, line_item_usage_type, product_memory, product_instance_type, product_vcpu, product_clock_speed, sum(1) AS count, sum(line_item_usage_amount) AS line_item_usage_amount, line_item_operation, product_product_family, product_gpu, line_item_resource_id"
   fi
 
+  # RDS and S3 use a different cost-allocation tag (for example cost_area=production).
+  # Restrict that tag to those products so other services that share it stay out.
+  where_filter="$tag_filter"
+  if [[ "$rdss3tagkey" != "" || "$rdss3tagvalue" != "" ]]; then
+    if [[ "$rdss3tagkey" = "" || "$rdss3tagvalue" = "" ]]; then
+      echo "Both --rdss3tagkey and --rdss3tagvalue are required" >&2
+      exit 1
+    fi
+    if [[ "$awscurversion" = "cur2" ]]; then
+      if [[ "$cur2tagcolumn" = "resource_tags" ]]; then
+        rdss3_tag_filter="try(element_at(resource_tags, '$rdss3tagkey')) = '$rdss3tagvalue'"
+      else
+        rdss3_tag_filter="try(coalesce(element_at(tags, concat('resourceTags/', '$rdss3tagkey')), element_at(tags, '$rdss3tagkey'))) = '$rdss3tagvalue'"
+      fi
+    elif [[ "$tagprefix" != "" ]]; then
+      rdss3_tag_filter="$tagprefix$rdss3tagkey='$rdss3tagvalue'"
+    else
+      rdss3_tag_filter="try(coalesce(element_at(tags, '$rdss3tagkey'), tags['$rdss3tagkey'])) = '$rdss3tagvalue'"
+    fi
+    where_filter="($tag_filter OR (line_item_product_code IN ('AmazonRDS', 'AmazonS3') AND $rdss3_tag_filter))"
+  fi
+
   queryResults=$(aws athena start-query-execution \
     --query-string \
-        "SELECT ${aws_select_cols} FROM \"$database\".\"$table\" WHERE $tag_filter AND line_item_usage_end_date > timestamp '$initial_date_time' AND line_item_usage_end_date <= timestamp '$final_date_time' GROUP BY 1,2,4,5,6,7,8,11,12,13,14 ORDER BY 1, 2" \
+        "SELECT ${aws_select_cols} FROM \"$database\".\"$table\" WHERE $where_filter AND line_item_usage_end_date > timestamp '$initial_date_time' AND line_item_usage_end_date <= timestamp '$final_date_time' GROUP BY 1,2,4,5,6,7,8,11,12,13,14 ORDER BY 1, 2" \
     --work-group "$workgroup" \
     --query-execution-context Database=$database,Catalog=$catalog \
 )
