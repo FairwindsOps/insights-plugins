@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.13
+## 1.2.0
 * AWS: optional `--rdss3tagkey` and `--rdss3tagvalue` include AmazonRDS and AmazonS3 lines that carry a different cost-allocation tag than the cluster.
 
 ## 1.1.12
