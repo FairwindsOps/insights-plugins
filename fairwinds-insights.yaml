@@ -9,7 +9,7 @@ images:
     - us-docker.pkg.dev/fairwinds-ops/oss/pluto:v5.24.5
     - us-docker.pkg.dev/fairwinds-ops/oss/goldilocks:v4.16.3
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-admission-controller:2.3.45
-    - us-docker.pkg.dev/fairwinds-ops/oss/insights-ci:6.2.51
+    - us-docker.pkg.dev/fairwinds-ops/oss/insights-ci:6.2.52
     - us-docker.pkg.dev/fairwinds-ops/oss/cloud-costs:1.1.12
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-event-watcher:0.2.82
     - us-docker.pkg.dev/fairwinds-ops/oss/falco-agent:0.4.58
@@ -27,7 +27,7 @@ images:
     - us-docker.pkg.dev/fairwinds-ops/oss/prometheus-collector:1.9.42
     - us-docker.pkg.dev/fairwinds-ops/oss/rbac-reporter:1.4.48
     - us-docker.pkg.dev/fairwinds-ops/oss/right-sizer:0.6.45
-    - us-docker.pkg.dev/fairwinds-ops/oss/fw-trivy:0.34.60
+    - us-docker.pkg.dev/fairwinds-ops/oss/fw-trivy:0.35.0
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-uploader:0.6.18
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-utils:0.0.23
     - us-docker.pkg.dev/fairwinds-ops/oss/workloads:2.18.9
