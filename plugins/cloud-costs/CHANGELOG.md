@@ -1,7 +1,10 @@
 # Changelog
 
+## 1.2.1
+* AWS database tag covers all AWS database product codes (RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Keyspaces, MemoryDB, Timestream, DAX, QLDB), not only AmazonRDS. `--rdstagkey` and `--rdstagvalue` are now `--databasetagkey` and `--databasetagvalue`.
+
 ## 1.2.0
-* AWS: optional `--databasetagkey`/`--databasetagvalue` and `--s3tagkey`/`--s3tagvalue` include database services (RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Keyspaces, MemoryDB, Timestream, DAX, QLDB) and S3 lines that carry their own cost-allocation tags, separate from the cluster tag.
+* AWS: optional `--rdstagkey`/`--rdstagvalue` and `--s3tagkey`/`--s3tagvalue` include AmazonRDS and AmazonS3 lines that carry their own cost-allocation tags, separate from the cluster tag.
 
 ## 1.1.12
 * Skip already-published GAR commit and architecture tags on release reruns, since those tags are immutable
