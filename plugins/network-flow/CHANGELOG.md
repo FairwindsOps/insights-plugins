@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.37
+* Bump indirect libraries dependencies
+
 ## 0.0.36
 * Add `LOG_LEVEL` environment variable to set the log level (`debug`, `info`, `warn`, `error`; default `info`)
 

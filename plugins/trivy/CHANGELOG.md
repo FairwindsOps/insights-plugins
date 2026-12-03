@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.35.1
+* Bump library k8s.io/api to v0.37.3
+* Bump library k8s.io/apimachinery to v0.37.3
+* Bump library k8s.io/client-go to v0.37.3
+
 ## 0.35.0
 * Add `CVSSScore` to each vulnerability in the report
 

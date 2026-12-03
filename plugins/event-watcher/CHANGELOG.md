@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.83
+* Bump library github.com/aws/aws-sdk-go-v2 to v1.48.1
+* Bump library github.com/aws/aws-sdk-go-v2/config to v1.33.22
+* Bump library github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs to v1.92.3
+* Bump library k8s.io/api to v0.37.3
+* Bump library k8s.io/apimachinery to v0.37.3
+* Bump library k8s.io/client-go to v0.37.3
+* Bump indirect libraries dependencies
+
 ## 0.2.82
 * Add `LOG_LEVEL` environment variable to set the log level (`debug`, `info`, `warn`, `error`; default `info`). `--verbose` still forces `debug`
 

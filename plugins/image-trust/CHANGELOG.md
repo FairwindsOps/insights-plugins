@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.35
+* Bump library k8s.io/api to v0.37.3
+* Bump library k8s.io/apimachinery to v0.37.3
+* Bump library k8s.io/client-go to v0.37.3
+* Bump indirect libraries dependencies
+
 ## 0.1.34
 * Bump library github.com/bmatcuk/doublestar/v4 to v4.10.7
 * Bump library github.com/fairwindsops/controller-utils to v0.4.1
