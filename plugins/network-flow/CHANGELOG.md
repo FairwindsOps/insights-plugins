@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.38
+* Bump library github.com/inspektor-gadget/inspektor-gadget to v0.58.1
+* Bump indirect libraries dependencies
+
 ## 0.0.37
 * Bump indirect libraries dependencies
 

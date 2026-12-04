@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.47
+* Bump indirect libraries dependencies
+
 ## 0.6.46
 * Bump library k8s.io/api to v0.37.3
 * Bump library k8s.io/apimachinery to v0.37.3

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.3.47
+* Bump indirect libraries dependencies
+
 ## 2.3.46
 * Bump library github.com/fairwindsops/pluto/v5 to v5.24.6
 * Bump library k8s.io/api to v0.37.3
