@@ -14,7 +14,7 @@ images:
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-event-watcher:0.2.85
     - us-docker.pkg.dev/fairwinds-ops/oss/falco-agent:0.4.60
     - us-docker.pkg.dev/fairwinds-ops/oss/image-trust:0.1.36
-    - us-docker.pkg.dev/fairwinds-ops/oss/fw-kube-bench:0.6.46
+    - us-docker.pkg.dev/fairwinds-ops/oss/fw-kube-bench:0.6.47
     - us-docker.pkg.dev/fairwinds-ops/oss/fw-kube-bench-aggregator:0.4.44
     - us-docker.pkg.dev/fairwinds-ops/oss/kubectl:0.21.17
     - us-docker.pkg.dev/fairwinds-ops/oss/kyverno:0.6.33
