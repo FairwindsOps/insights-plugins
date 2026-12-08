@@ -1,4 +1,4 @@
-FROM aquasec/kube-bench:v0.16.0
+FROM aquasec/kube-bench:v0.17.0
 
 ARG TARGETARCH
 ARG TARGETOS
