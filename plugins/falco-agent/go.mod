@@ -7,7 +7,7 @@ require (
 	github.com/falcosecurity/falcosidekick v0.0.0-20260928151501-3e3f5536f798
 	github.com/gorilla/mux v1.8.1
 	github.com/sirupsen/logrus v1.10.2
-	github.com/spf13/afero v1.15.0
+	github.com/spf13/afero v1.16.1
 	k8s.io/api v0.37.3
 	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.3
