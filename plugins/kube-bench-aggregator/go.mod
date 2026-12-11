@@ -5,7 +5,7 @@ go 1.27.4
 require github.com/aquasecurity/kube-bench v0.17.0
 
 require (
-	github.com/aws/aws-sdk-go-v2 v1.48.2 // indirect
+	github.com/aws/aws-sdk-go-v2 v1.49.0 // indirect
 	github.com/aws/aws-sdk-go-v2/service/securityhub v1.75.3 // indirect
 	github.com/aws/smithy-go v1.28.11 // indirect
 	github.com/fsnotify/fsnotify v1.10.1 // indirect
@@ -16,7 +16,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
 	github.com/sagikazarmark/locafero v0.12.0 // indirect
-	github.com/spf13/afero v1.15.0 // indirect
+	github.com/spf13/afero v1.16.1 // indirect
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
 	github.com/spf13/viper v1.21.0 // indirect

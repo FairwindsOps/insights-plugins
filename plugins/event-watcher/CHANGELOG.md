@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.86
+* Bump library github.com/aws/aws-sdk-go-v2 to v1.49.0
+* Bump library github.com/aws/aws-sdk-go-v2/config to v1.33.26
+* Bump library github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs to v1.92.5
+* Bump indirect libraries dependencies
+
 ## 0.2.85
 * Bump library github.com/aws/aws-sdk-go-v2 to v1.48.2
 * Bump library github.com/aws/aws-sdk-go-v2/config to v1.33.23
