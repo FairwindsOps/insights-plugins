@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.61
+* Bump library github.com/spf13/afero to v1.16.1
+
 ## 0.4.60
 * Bump indirect libraries dependencies
 

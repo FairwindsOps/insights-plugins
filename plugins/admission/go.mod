@@ -8,7 +8,7 @@ require (
 	// IMPORTANT: Please also update the const  constant in pkg/pluto/pluto.go
 	// when updating the below Pluto version.
 	github.com/fairwindsops/pluto/v5 v5.24.6
-	github.com/fairwindsops/polaris v0.0.0-20261103175922-6e76dd36aea6
+	github.com/fairwindsops/polaris v0.0.0-20261203121839-a2c6a033f475
 	github.com/hashicorp/go-multierror v1.1.1
 	github.com/samber/lo v1.53.0
 	github.com/sirupsen/logrus v1.10.2

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.48
+* Bump library github.com/aquasecurity/kube-bench to v0.17.0
+* Bump indirect libraries dependencies
+
 ## 0.6.47
 * Bump dependencies
 

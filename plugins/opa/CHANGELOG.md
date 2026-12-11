@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.1.60
+* Bump indirect libraries dependencies
+
 ## 3.1.59
 * Bump library github.com/open-policy-agent/opa to v1.23.0
 * Bump indirect libraries dependencies
