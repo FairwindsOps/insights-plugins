@@ -89,7 +89,7 @@ executors:
   goreleaser:
     resource_class: large
     docker:
-      - image: goreleaser/goreleaser:v2.20.3
+      - image: goreleaser/goreleaser:v2.20.4
 
 references:
   # Job name matches other Fairwinds repos (End-To-End Kubernetes X.XX) so the
