@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.18.12
+* Bump dependencies
+
 ## 2.18.11
 * Bump indirect libraries dependencies
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.51
+* Bump dependencies
+
 ## 1.4.50
 * Bump indirect libraries dependencies
 

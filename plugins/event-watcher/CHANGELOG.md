@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.87
+* Bump dependencies
+
 ## 0.2.86
 * Bump library github.com/aws/aws-sdk-go-v2 to v1.49.0
 * Bump library github.com/aws/aws-sdk-go-v2/config to v1.33.26
