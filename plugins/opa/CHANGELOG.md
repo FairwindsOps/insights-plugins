@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.1.61
+* Bump dependencies
+
 ## 3.1.60
 * Bump indirect libraries dependencies
 

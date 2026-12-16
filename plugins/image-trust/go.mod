@@ -1,6 +1,6 @@
 module github.com/fairwindsops/insights-plugins/plugins/image-trust
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/bmatcuk/doublestar/v4 v4.10.7

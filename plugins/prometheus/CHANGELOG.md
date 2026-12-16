@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.9.45
+* Bump dependencies
+
 ## 1.9.44
 * Bump indirect libraries dependencies
 
