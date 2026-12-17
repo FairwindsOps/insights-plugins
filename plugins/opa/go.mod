@@ -4,15 +4,15 @@ go 1.27.5
 
 require (
 	github.com/hashicorp/go-multierror v1.1.1
-	github.com/open-policy-agent/opa v1.23.0
+	github.com/open-policy-agent/opa v1.23.2
 	github.com/samber/lo v1.53.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
-	k8s.io/api v0.37.3
-	k8s.io/apimachinery v0.37.3
-	k8s.io/client-go v0.37.3
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
+	k8s.io/client-go v0.37.4
 	sigs.k8s.io/controller-runtime v0.25.3
 )
 
