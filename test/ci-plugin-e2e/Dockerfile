@@ -1,3 +1,3 @@
-FROM alpine:3.23.4
+FROM alpine:3.25.1
 
 RUN echo "This is a demo image"

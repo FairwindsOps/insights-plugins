@@ -1,4 +1,4 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.1
 WORKDIR /insights
 RUN apk --no-cache add ca-certificates \
     && apk --no-cache add --upgrade libcrypto3 libssl3 zlib
