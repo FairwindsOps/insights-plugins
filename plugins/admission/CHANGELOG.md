@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.50
+* Bump library golang.org/x/mod to v0.44.0
+* Bump library k8s.io/api to v0.37.4
+* Bump library k8s.io/apimachinery to v0.37.4
+* Bump library k8s.io/client-go to v0.37.4
+* Bump indirect libraries dependencies
+
 ## 2.3.49
 * Bump dependencies
 

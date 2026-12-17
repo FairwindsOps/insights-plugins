@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.44
+* Bump library google.golang.org/grpc to v1.85.1
+* Bump library k8s.io/api to v0.37.4
+* Bump library k8s.io/apimachinery to v0.37.4
+* Bump library k8s.io/client-go to v0.37.4
+* Bump indirect libraries dependencies
+
 ## 0.0.43
 * Bump dependencies
 

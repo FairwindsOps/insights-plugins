@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.50
+* Bump indirect libraries dependencies
+
 ## 0.6.49
 * Bump dependencies
 
