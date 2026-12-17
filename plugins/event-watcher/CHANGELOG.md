@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.89
+* Bump alpine to 3.25.1
+
 ## 0.2.88
 * Bump library github.com/aws/aws-sdk-go-v2 to v1.49.1
 * Bump library github.com/aws/aws-sdk-go-v2/config to v1.33.29

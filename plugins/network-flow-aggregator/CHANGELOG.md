@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.45
+* Bump alpine to 3.25.1
+
 ## 0.0.44
 * Bump library google.golang.org/grpc to v1.85.1
 * Bump library k8s.io/api to v0.37.4
