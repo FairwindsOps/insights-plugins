@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.1.63
+* Bump alpine to 3.25.1
+
 ## 3.1.62
 * Bump library github.com/open-policy-agent/opa to v1.23.2
 * Bump library k8s.io/api to v0.37.4

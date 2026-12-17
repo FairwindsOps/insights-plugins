@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.24
+* Bump alpine to 3.25.1
+
 ## 0.0.23
 * Bump dependencies
 

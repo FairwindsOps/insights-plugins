@@ -1,4 +1,4 @@
-FROM alpine:3.24.4 AS downloader
+FROM alpine:3.25.1 AS downloader
 ARG TARGETARCH
 ARG TARGETOS
 ENV trivyVersion=0.76.1

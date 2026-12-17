@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.19
+* Bump alpine to 3.25.1 and kubectlVersion to v1.38.0
+
 ## 0.6.18
 * Bump dependencies
 

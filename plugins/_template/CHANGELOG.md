@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.42
+* Bump alpine to 3.25.1
+
 ## 0.1.41
 * Build with Go 1.27.5 via `GOTOOLCHAIN=go1.27.5` in release builds.
 

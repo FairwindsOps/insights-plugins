@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.3.51
+* Bump alpine to 3.25.1
+
 ## 2.3.50
 * Bump library golang.org/x/mod to v0.44.0
 * Bump library k8s.io/api to v0.37.4

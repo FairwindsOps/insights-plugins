@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.53
+* Bump alpine to 3.25.1
+
 ## 1.4.52
 * Bump library k8s.io/api to v0.37.4
 * Bump library k8s.io/apimachinery to v0.37.4

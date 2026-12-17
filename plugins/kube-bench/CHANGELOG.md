@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.51
+* Bump kubectlVersion to v1.38.0
+
 ## 0.6.50
 * Bump indirect libraries dependencies
 
