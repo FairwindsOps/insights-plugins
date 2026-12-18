@@ -7,7 +7,7 @@ require (
 	github.com/fairwindsops/insights-plugins/plugins/opa v0.0.0-20260311165234-dec7bf83ba9c
 	// IMPORTANT: Please also update the const  constant in pkg/pluto/pluto.go
 	// when updating the below Pluto version.
-	github.com/fairwindsops/pluto/v5 v5.24.6
+	github.com/fairwindsops/pluto/v5 v5.24.7
 	github.com/fairwindsops/polaris v0.0.0-20261203121839-a2c6a033f475
 	github.com/hashicorp/go-multierror v1.1.1
 	github.com/samber/lo v1.53.0
