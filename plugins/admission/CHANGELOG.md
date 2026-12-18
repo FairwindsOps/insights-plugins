@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.3.52
+* Bump library github.com/fairwindsops/pluto/v5 to v5.24.7
+
 ## 2.3.51
 * Bump alpine to 3.25.1
 
