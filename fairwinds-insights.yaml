@@ -12,19 +12,19 @@ images:
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-ci:6.2.57
     - us-docker.pkg.dev/fairwinds-ops/oss/cloud-costs:1.2.1
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-event-watcher:0.2.90
-    - us-docker.pkg.dev/fairwinds-ops/oss/falco-agent:0.4.64
+    - us-docker.pkg.dev/fairwinds-ops/oss/falco-agent:0.4.65
     - us-docker.pkg.dev/fairwinds-ops/oss/image-trust:0.1.39
     - us-docker.pkg.dev/fairwinds-ops/oss/fw-kube-bench:0.6.51
     - us-docker.pkg.dev/fairwinds-ops/oss/fw-kube-bench-aggregator:0.4.48
     - us-docker.pkg.dev/fairwinds-ops/oss/kubectl:0.21.18
     - us-docker.pkg.dev/fairwinds-ops/oss/kyverno:0.6.36
     - us-docker.pkg.dev/fairwinds-ops/oss/kyverno-policy-sync:0.2.56
-    - us-docker.pkg.dev/fairwinds-ops/oss/network-flow:0.0.41
-    - us-docker.pkg.dev/fairwinds-ops/oss/network-flow-aggregator:0.0.45
+    - us-docker.pkg.dev/fairwinds-ops/oss/network-flow:0.0.42
+    - us-docker.pkg.dev/fairwinds-ops/oss/network-flow-aggregator:0.0.46
     - us-docker.pkg.dev/fairwinds-ops/oss/on-demand-job-runner:0.2.57
     - us-docker.pkg.dev/fairwinds-ops/oss/fw-opa:3.1.63
     - us-docker.pkg.dev/fairwinds-ops/oss/postgres-partman:18.0.3
-    - us-docker.pkg.dev/fairwinds-ops/oss/prometheus-collector:1.9.47
+    - us-docker.pkg.dev/fairwinds-ops/oss/prometheus-collector:1.9.48
     - us-docker.pkg.dev/fairwinds-ops/oss/rbac-reporter:1.4.53
     - us-docker.pkg.dev/fairwinds-ops/oss/right-sizer:0.6.49
     - us-docker.pkg.dev/fairwinds-ops/oss/fw-trivy:0.35.5
