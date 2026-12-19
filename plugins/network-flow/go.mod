@@ -4,8 +4,8 @@ go 1.27.5
 
 require (
 	github.com/fairwindsops/insights-plugins/plugins/network-flow-aggregator v0.0.0
-	github.com/inspektor-gadget/inspektor-gadget v0.59.0
-	google.golang.org/grpc v1.85.1
+	github.com/inspektor-gadget/inspektor-gadget v0.59.1
+	google.golang.org/grpc v1.86.0
 )
 
 require (
