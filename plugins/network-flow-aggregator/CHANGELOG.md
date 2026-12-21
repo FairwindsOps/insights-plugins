@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.46
+* Bump library google.golang.org/grpc to v1.86.0
+
 ## 0.0.45
 * Bump alpine to 3.25.1
 
