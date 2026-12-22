@@ -1,7 +1,10 @@
 package image
 
 import (
+	"maps"
+	"slices"
 	"sort"
+	"strings"
 
 	"github.com/fairwindsops/insights-plugins/plugins/trivy/pkg/models"
 )
@@ -40,4 +43,36 @@ func pickCVSSScore(severitySource string, cvss map[string]models.CVSSEntry) *flo
 		}
 	}
 	return nil
+}
+
+// listCVSSScores returns every score greater than 0, ordered by source name, then V4.0, V3, V2.
+func listCVSSScores(cvss map[string]models.CVSSEntry) []models.CVSSScore {
+	var scores []models.CVSSScore
+	for _, source := range slices.Sorted(maps.Keys(cvss)) {
+		e := cvss[source]
+		for _, s := range []struct {
+			version string
+			score   *float64
+		}{
+			{"4.0", e.V40Score},
+			{cvssV3Version(e.V3Vector), e.V3Score},
+			{"2.0", e.V2Score},
+		} {
+			if s.score != nil && *s.score > 0 {
+				scores = append(scores, models.CVSSScore{Source: source, Version: s.version, Score: *s.score})
+			}
+		}
+	}
+	return scores
+}
+
+// cvssV3Version reads the minor version from the vector prefix, because Trivy reports 3.0 and 3.1 in the same field.
+// It returns "3" when the vector does not tell.
+func cvssV3Version(vector string) string {
+	for _, version := range []string{"3.1", "3.0"} {
+		if strings.HasPrefix(vector, "CVSS:"+version+"/") {
+			return version
+		}
+	}
+	return "3"
 }

@@ -79,6 +79,7 @@ type Vulnerability struct {
 type CVSSEntry struct {
 	V2Score  *float64
 	V3Score  *float64
+	V3Vector string
 	V40Score *float64
 }
 
@@ -117,7 +118,16 @@ type VulnerabilityDetails struct {
 	Severity        string
 	VulnerabilityID string
 	References      []string
-	CVSSScore       *float64 `json:",omitempty"`
+	// Deprecated: use CVSS instead. Kept for older Insights versions.
+	CVSSScore *float64    `json:",omitempty"`
+	CVSS      []CVSSScore `json:",omitempty"`
+}
+
+// CVSSScore is one CVSS score, with the source that reported it and its CVSS version.
+type CVSSScore struct {
+	Source  string  `json:"source"`
+	Version string  `json:"version"`
+	Score   float64 `json:"score"`
 }
 
 // VulnerabilityInstance is a single instance of a given vulnerability

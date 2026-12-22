@@ -202,6 +202,31 @@
             ],
             "minimum": 0,
             "maximum": 10
+          },
+          "CVSS": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source",
+                "version",
+                "score"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 10
+                }
+              },
+              "additionalProperties": false
+            }
           }
         }
       }

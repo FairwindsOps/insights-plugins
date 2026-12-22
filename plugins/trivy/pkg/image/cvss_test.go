@@ -43,6 +43,43 @@ func TestPickCVSSScore(t *testing.T) {
 	}
 }
 
+func TestListCVSSScores(t *testing.T) {
+	tests := []struct {
+		name string
+		in   map[string]models.CVSSEntry
+		want []models.CVSSScore
+	}{
+		{"nil map", nil, nil},
+		{"no scores", map[string]models.CVSSEntry{"nvd": {}}, nil},
+		{"zero score is skipped", map[string]models.CVSSEntry{"nvd": {V40Score: f(0), V2Score: f(5)}}, []models.CVSSScore{{Source: "nvd", Version: "2.0", Score: 5}}},
+		{"several sources, 3.0 and 3.1", map[string]models.CVSSEntry{
+			"redhat": {V3Score: f(5.9), V3Vector: "CVSS:3.0/AV:N"},
+			"nvd":    {V3Score: f(7.5), V3Vector: "CVSS:3.1/AV:N"},
+			"ghsa":   {V40Score: f(8.7)},
+		}, []models.CVSSScore{
+			{Source: "ghsa", Version: "4.0", Score: 8.7},
+			{Source: "nvd", Version: "3.1", Score: 7.5},
+			{Source: "redhat", Version: "3.0", Score: 5.9},
+		}},
+		{"several versions in one source", map[string]models.CVSSEntry{
+			"nvd": {V2Score: f(5), V3Score: f(7.5), V3Vector: "CVSS:3.1/AV:N", V40Score: f(8.7)},
+		}, []models.CVSSScore{
+			{Source: "nvd", Version: "4.0", Score: 8.7},
+			{Source: "nvd", Version: "3.1", Score: 7.5},
+			{Source: "nvd", Version: "2.0", Score: 5},
+		}},
+		{"v3 without vector", map[string]models.CVSSEntry{"nvd": {V3Score: f(7.5)}}, []models.CVSSScore{{Source: "nvd", Version: "3", Score: 7.5}}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			// repeat so random map iteration would show up as flakiness
+			for range 50 {
+				assert.Equal(t, tt.want, listCVSSScores(tt.in))
+			}
+		})
+	}
+}
+
 func TestMinimizeCVSSFromTrivyFixture(t *testing.T) {
 	data, err := os.ReadFile("testdata/trivy/schema_v2_example.json")
 	require.NoError(t, err)
@@ -56,4 +93,10 @@ func TestMinimizeCVSSFromTrivyFixture(t *testing.T) {
 	assert.Equal(t, 7.5, *report.Vulnerabilities["CVE-2026-124709"].CVSSScore)
 	require.NotNil(t, report.Vulnerabilities["CVE-2026-4738"].CVSSScore)
 	assert.Equal(t, 9.4, *report.Vulnerabilities["CVE-2026-4738"].CVSSScore)
+
+	got, err := json.Marshal(report.Vulnerabilities["CVE-2026-4738"].CVSS)
+	require.NoError(t, err)
+	assert.JSONEq(t, `[{"source":"bitnami","version":"4.0","score":9.4},{"source":"julia","version":"4.0","score":9.4}]`, string(got))
+	require.NotEmpty(t, report.Vulnerabilities["CVE-2026-124709"].CVSS)
+	assert.Equal(t, "3.1", report.Vulnerabilities["CVE-2026-124709"].CVSS[0].Version)
 }
