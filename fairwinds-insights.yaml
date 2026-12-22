@@ -27,7 +27,7 @@ images:
     - us-docker.pkg.dev/fairwinds-ops/oss/prometheus-collector:1.9.48
     - us-docker.pkg.dev/fairwinds-ops/oss/rbac-reporter:1.4.53
     - us-docker.pkg.dev/fairwinds-ops/oss/right-sizer:0.6.49
-    - us-docker.pkg.dev/fairwinds-ops/oss/fw-trivy:0.35.5
+    - us-docker.pkg.dev/fairwinds-ops/oss/fw-trivy:0.36.0
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-uploader:0.6.19
     - us-docker.pkg.dev/fairwinds-ops/oss/insights-utils:0.0.24
     - us-docker.pkg.dev/fairwinds-ops/oss/workloads:2.18.14

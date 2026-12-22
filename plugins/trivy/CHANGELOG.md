@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.36.0
+* Add `CVSS` to each vulnerability in the report, listing every CVSS score with its source and version
+
 ## 0.35.5
 * Bump alpine to 3.25.1
 

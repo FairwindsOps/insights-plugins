@@ -53,6 +53,7 @@ func Minimize(images []models.ImageReport, lastReport models.MinimizedReport) mo
 					Severity:        vuln.Severity,
 					VulnerabilityID: vuln.VulnerabilityID,
 					CVSSScore:       pickCVSSScore(vuln.SeveritySource, vuln.CVSS),
+					CVSS:            listCVSSScores(vuln.CVSS),
 				}
 				vulnerabilityExists[vuln.VulnerabilityID] = true
 				vulnRefList.Vulnerabilities = append(vulnRefList.Vulnerabilities, models.VulnerabilityInstance{
