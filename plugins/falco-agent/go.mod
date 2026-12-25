@@ -4,13 +4,13 @@ go 1.27.5
 
 require (
 	github.com/fairwindsops/controller-utils v0.4.1
-	github.com/falcosecurity/falcosidekick v0.0.0-20260928151501-3e3f5536f798
+	github.com/falcosecurity/falcosidekick v0.0.0-20261214150820-84c0f1da4ef3
 	github.com/gorilla/mux v1.8.1
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/afero v1.16.1
-	k8s.io/api v0.37.4
-	k8s.io/apimachinery v0.37.4
-	k8s.io/client-go v0.37.4
+	k8s.io/api v0.38.0
+	k8s.io/apimachinery v0.38.0
+	k8s.io/client-go v0.38.0
 	sigs.k8s.io/controller-runtime v0.25.3
 )
 
