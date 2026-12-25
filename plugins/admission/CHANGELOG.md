@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.53
+* Bump library k8s.io/api to v0.38.0
+* Bump library k8s.io/apimachinery to v0.38.0
+* Bump library k8s.io/client-go to v0.38.0
+* Bump indirect libraries dependencies
+
 ## 2.3.52
 * Bump library github.com/fairwindsops/pluto/v5 to v5.24.7
 
