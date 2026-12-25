@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.57
+* Bump library k8s.io/apimachinery to v0.38.0
+* Bump library k8s.io/client-go to v0.38.0
+* Bump indirect libraries dependencies
+
 ## 0.2.56
 * Bump alpine to 3.25.1 and kubectlVersion to v1.38.0
 

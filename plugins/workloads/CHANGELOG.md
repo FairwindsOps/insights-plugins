@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.15
+* Bump library k8s.io/api to v0.38.0
+* Bump library k8s.io/apimachinery to v0.38.0
+* Bump library k8s.io/client-go to v0.38.0
+* Bump indirect libraries dependencies
+
 ## 2.18.14
 * Bump alpine to 3.25.1
 
