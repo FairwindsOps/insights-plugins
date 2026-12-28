@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.43
+* Bump indirect libraries dependencies
+
 ## 0.0.42
 * Bump library github.com/inspektor-gadget/inspektor-gadget to v0.59.1
 * Bump library google.golang.org/grpc to v1.86.0

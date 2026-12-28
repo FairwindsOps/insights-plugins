@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.64
+* Bump library github.com/open-policy-agent/opa to v1.23.3
+* Bump library k8s.io/api to v0.38.0
+* Bump library k8s.io/apimachinery to v0.38.0
+* Bump library k8s.io/client-go to v0.38.0
+* Bump indirect libraries dependencies
+
 ## 3.1.63
 * Bump alpine to 3.25.1
 

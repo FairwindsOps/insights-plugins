@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.49
+* Bump indirect libraries dependencies
+
 ## 0.4.48
 * Bump alpine to 3.25.1
 
