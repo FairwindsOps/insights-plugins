@@ -2,8 +2,6 @@ package data
 
 import (
 	"time"
-
-	"github.com/falcosecurity/falcosidekick/types"
 )
 
 type OutputFormat struct {
@@ -17,10 +15,10 @@ type FalcoOutput struct {
 	ControllerNamespace string
 	ControllerName      string
 	ControllerKind      string
-	UUID                string             `json:"uuid,omitempty"`
-	Output              string             `json:"output"`
-	Priority            types.PriorityType `json:"priority"`
-	Rule                string             `json:"rule"`
-	Time                time.Time          `json:"time"`
-	OutputFields        map[string]any     `json:"output_fields"`
+	UUID                string         `json:"uuid,omitempty"`
+	Output              string         `json:"output"`
+	Priority            string         `json:"priority"`
+	Rule                string         `json:"rule"`
+	Time                time.Time      `json:"time"`
+	OutputFields        map[string]any `json:"output_fields"`
 }
