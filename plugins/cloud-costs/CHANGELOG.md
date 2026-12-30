@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+* AWS: optional `--awscosttype amortized` (or `CLOUD_COSTS_AWS_COST_TYPE=amortized`) reports RI/Savings Plan effective cost for covered usage instead of unblended cost, so discounted hours are not reported as $0. Default remains `unblended`.
+
 ## 1.2.1
 * AWS database tag covers all AWS database product codes (RDS, Aurora, DynamoDB, ElastiCache, DocumentDB, Neptune, Keyspaces, MemoryDB, Timestream, DAX, QLDB), not only AmazonRDS. `--rdstagkey` and `--rdstagvalue` are now `--databasetagkey` and `--databasetagvalue`.
 

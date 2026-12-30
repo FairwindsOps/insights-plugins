@@ -47,8 +47,9 @@ cloud-costs.sh \
 | `--databasetagvalue` | Value of `--databasetagkey`. Required when `--databasetagkey` is set | With `--databasetagkey` |
 | `--s3tagkey` | Legacy column suffix, or CUR 2.0 tag key, for AmazonS3 only. Same `--tagprefix` as the cluster tag | No |
 | `--s3tagvalue` | Value of `--s3tagkey`. Required when `--s3tagkey` is set | With `--s3tagkey` |
+| `--awscosttype` | Cost basis: `unblended` (default) sums `line_item_unblended_cost`; `amortized` uses `reservation_effective_cost` for RI-covered usage (`DiscountedUsage`) and `savings_plan_savings_plan_effective_cost` for `SavingsPlanCoveredUsage`, excludes `SavingsPlanNegation`/`RIFee`/`SavingsPlanRecurringFee` rows, and falls back to unblended cost otherwise | No |
 
-Environment variable `CLOUD_COSTS_AWS_CUR_VERSION` sets the same value as `--awscurversion` when the flag is omitted (`legacy` or `cur2`).
+Environment variable `CLOUD_COSTS_AWS_CUR_VERSION` sets the same value as `--awscurversion` when the flag is omitted (`legacy` or `cur2`). `CLOUD_COSTS_AWS_COST_TYPE` does the same for `--awscosttype` (`unblended` or `amortized`).
 
 **Legacy CUR** (`--awscurversion legacy`, default): use `--tagprefix` for flattened `resource_tags_user_*` columns, or omit it to filter on a `tags` MAP using raw `--tagkey`.
 
