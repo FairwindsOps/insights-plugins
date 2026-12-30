@@ -31,6 +31,7 @@ usage: cloud-costs \
   [--databasetagvalue <value of that tag; required with --databasetagkey>]
   [--s3tagkey <legacy tag column suffix for S3>]
   [--s3tagvalue <value of that tag; required with --s3tagkey>]
+  [--awscosttype unblended|amortized]
 
 This script runs cloud costs integration for Fairwinds Insights.
 EOF
@@ -56,6 +57,7 @@ databasetagkey=''
 databasetagvalue=''
 s3tagkey=''
 s3tagvalue=''
+awscosttype=''
 while [ ! $# -eq 0 ]; do
     flag=${1##-}
     flag=${flag##-}
@@ -124,6 +126,9 @@ while [ ! $# -eq 0 ]; do
         s3tagvalue)
             s3tagvalue=${2}
             ;;
+        awscosttype)
+            awscosttype=${2}
+            ;;
         *)
             usage
             exit 1
@@ -145,6 +150,13 @@ if [[ "$awscurversion" = "" ]]; then
   awscurversion=legacy
 fi
 awscurversion=$(printf '%s' "$awscurversion" | tr '[:upper:]' '[:lower:]')
+if [[ "$awscosttype" = "" && "$CLOUD_COSTS_AWS_COST_TYPE" != "" ]]; then
+  awscosttype=$CLOUD_COSTS_AWS_COST_TYPE
+fi
+if [[ "$awscosttype" = "" ]]; then
+  awscosttype=unblended
+fi
+awscosttype=$(printf '%s' "$awscosttype" | tr '[:upper:]' '[:lower:]')
 # Default to /tmp when unset so container runs work (K8s often has read-only root; see Dockerfile AZURE_CONFIG_DIR)
 OUTPUT_DIR=${OUTPUT_DIR:-/output}
 
@@ -168,6 +180,10 @@ if  [[ "$provider" = "aws" ]]; then
     echo "Invalid --awscurversion or CLOUD_COSTS_AWS_CUR_VERSION: use legacy or cur2" >&2
     exit 1
   fi
+  if [[ "$awscosttype" != "unblended" && "$awscosttype" != "amortized" ]]; then
+    echo "Invalid --awscosttype or CLOUD_COSTS_AWS_COST_TYPE: use unblended or amortized" >&2
+    exit 1
+  fi
   if [[ "$tagvalue" = "" || "$database" = "" || "$table" = "" || "$catalog" = "" || "$workgroup" = "" || "$days" = "" ]]; then
     usage
     exit 1
@@ -189,6 +205,12 @@ if  [[ "$provider" = "aws" ]]; then
 
   echo "AWS CUR version mode: ${awscurversion}"
 
+  if [[ "$awscosttype" = "amortized" ]]; then
+    aws_cost_expr="sum(CASE line_item_line_item_type WHEN 'DiscountedUsage' THEN reservation_effective_cost WHEN 'SavingsPlanCoveredUsage' THEN savings_plan_savings_plan_effective_cost WHEN 'SavingsPlanNegation' THEN 0 WHEN 'RIFee' THEN 0 WHEN 'SavingsPlanRecurringFee' THEN 0 ELSE line_item_unblended_cost END) AS cost"
+  else
+    aws_cost_expr="sum(line_item_unblended_cost) AS cost"
+  fi
+
   # Tag filter and SELECT list depend on legacy CUR vs CUR 2.0 (Data Exports).
   if [[ "$awscurversion" = "cur2" ]]; then
     if [[ "$tagprefix" != "" ]]; then
@@ -202,7 +224,7 @@ if  [[ "$provider" = "aws" ]]; then
       # Unified CUR 2.0 tags map: resource cost-allocation tags use resourceTags/<key> (see AWS CUR 2.0 table dictionary).
       tag_filter="try(coalesce(element_at(tags, concat('resourceTags/', '$tagkey')), element_at(tags, '$tagkey'))) = '$tagvalue'"
     fi
-    aws_select_cols="line_item_product_code, identity_time_interval, sum(line_item_unblended_cost) AS cost, line_item_usage_type, try(coalesce(element_at(product, 'memory'), element_at(product, 'Memory'))) AS product_memory, product_instance_type, try(coalesce(element_at(product, 'vcpu'), element_at(product, 'Vcpu'))) AS product_vcpu, try(coalesce(element_at(product, 'clock_speed'), element_at(product, 'clockSpeed'))) AS product_clock_speed, sum(1) AS count, sum(line_item_usage_amount) AS line_item_usage_amount, line_item_operation, product_product_family, try(coalesce(element_at(product, 'gpu'), element_at(product, 'Gpu'))) AS product_gpu, line_item_resource_id"
+    aws_select_cols="line_item_product_code, identity_time_interval, ${aws_cost_expr}, line_item_usage_type, try(coalesce(element_at(product, 'memory'), element_at(product, 'Memory'))) AS product_memory, product_instance_type, try(coalesce(element_at(product, 'vcpu'), element_at(product, 'Vcpu'))) AS product_vcpu, try(coalesce(element_at(product, 'clock_speed'), element_at(product, 'clockSpeed'))) AS product_clock_speed, sum(1) AS count, sum(line_item_usage_amount) AS line_item_usage_amount, line_item_operation, product_product_family, try(coalesce(element_at(product, 'gpu'), element_at(product, 'Gpu'))) AS product_gpu, line_item_resource_id"
   else
     # Legacy CUR: flattened tag columns with optional prefix, or a plain tags MAP.
     if [[ "$tagprefix" != "" ]]; then
@@ -210,7 +232,7 @@ if  [[ "$provider" = "aws" ]]; then
     else
       tag_filter="try(coalesce(element_at(tags, '$tagkey'), tags['$tagkey'])) = '$tagvalue'"
     fi
-    aws_select_cols="line_item_product_code, identity_time_interval, sum(line_item_unblended_cost) AS cost, line_item_usage_type, product_memory, product_instance_type, product_vcpu, product_clock_speed, sum(1) AS count, sum(line_item_usage_amount) AS line_item_usage_amount, line_item_operation, product_product_family, product_gpu, line_item_resource_id"
+    aws_select_cols="line_item_product_code, identity_time_interval, ${aws_cost_expr}, line_item_usage_type, product_memory, product_instance_type, product_vcpu, product_clock_speed, sum(1) AS count, sum(line_item_usage_amount) AS line_item_usage_amount, line_item_operation, product_product_family, product_gpu, line_item_resource_id"
   fi
 
   # Predicate for one cost-allocation tag, using the same legacy prefix or CUR 2.0 map as the cluster tag.

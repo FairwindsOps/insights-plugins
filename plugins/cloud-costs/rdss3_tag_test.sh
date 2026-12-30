@@ -55,6 +55,33 @@ grep -q "resource_tags_user_kubernetes_cluster='production-eks'" <<<"$query"
 grep -q "line_item_product_code IN ('AmazonRDS', 'AmazonDynamoDB', 'AmazonElastiCache', 'AmazonMemoryDB', 'AmazonDocDB', 'AmazonNeptune', 'AmazonMCS', 'AmazonKeyspaces', 'AmazonTimestream', 'AmazonDAX', 'AmazonQLDB') AND resource_tags_user_cost_area='production'" <<<"$query"
 grep -q "line_item_product_code = 'AmazonS3' AND resource_tags_user_cost_reason='infrastructure'" <<<"$query"
 
+# Default cost basis is unblended; amortized swaps in RI/Savings Plan effective cost.
+grep -q "sum(line_item_unblended_cost) AS cost" <<<"$query"
+if grep -q "SavingsPlanCoveredUsage" <<<"$query"; then
+  echo "expected unblended cost by default" >&2
+  exit 1
+fi
+
+"$root/cloud-costs.sh" \
+  --provider aws \
+  --tagprefix resource_tags_user_ \
+  --tagkey kubernetes_cluster \
+  --tagvalue production-eks \
+  --awscosttype amortized \
+  --database athena_cur_database \
+  --table fairwinds_insights_cur_report \
+  --catalog AwsDataCatalog \
+  --workgroup primary \
+  --days 1 >/dev/null 2>&1
+
+query=$(cat "$FAKE_AWS_QUERY")
+grep -q "WHEN 'DiscountedUsage' THEN reservation_effective_cost WHEN 'SavingsPlanCoveredUsage' THEN savings_plan_savings_plan_effective_cost" <<<"$query"
+
+if "$root/cloud-costs.sh" --provider aws --tagprefix resource_tags_user_ --tagkey kubernetes_cluster --tagvalue production-eks --awscosttype bogus --database athena_cur_database --table fairwinds_insights_cur_report --catalog AwsDataCatalog --workgroup primary --days 1 >/dev/null 2>&1; then
+  echo "expected failure for invalid --awscosttype" >&2
+  exit 1
+fi
+
 if "$root/cloud-costs.sh" --provider aws --tagprefix resource_tags_user_ --tagkey kubernetes_cluster --tagvalue production-eks --databasetagkey cost_area --database athena_cur_database --table fairwinds_insights_cur_report --catalog AwsDataCatalog --workgroup primary --days 1 >/dev/null 2>&1; then
   echo "expected failure when --databasetagvalue is missing" >&2
   exit 1
