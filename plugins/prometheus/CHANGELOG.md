@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.50
+* Bump library github.com/prometheus/common to v0.75.0
+* Bump indirect libraries dependencies
+
 ## 1.9.49
 * Bump library k8s.io/api to v0.38.0
 * Bump library k8s.io/apimachinery to v0.38.0
